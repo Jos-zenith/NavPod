@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. One system for both surfaces:
+ *  - Operator UI: light, high-contrast, precise.
+ *  - Driver display: dark by default (NIGHT), with a DAY theme for sunlight; tokens swap via [data-theme].
+ * Accent green is reserved for "live / healthy / go" semantics only.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --color-bg: #ffffff;
+  --color-bg-dark: #080808;
+  --color-ink: #111111;
+  --color-muted: #6b7280;
+  --color-subtle: #f6f6f6;
+  --color-surface-dark: #151515;
+  --color-line: #e5e5e5;
+  --color-line-dark: #292929;
+  --color-accent: #06c167;
+  --color-accent-ink: #047f45;
+  --color-warn: #f5a524;
+  --color-warn-ink: #8a5300;
+  --color-danger: #e5484d;
+  --color-danger-ink: #b4232a;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* ─── Driver display theme ─────────────────────────────────────────────── */
+.display-root {
+  --d-bg: #080808;
+  --d-surface: #151515;
+  --d-raised: #1d1d1d;
+  --d-text: #ffffff;
+  --d-muted: #9ca3af;
+  --d-line: #292929;
+  --d-route: #ffffff;
+  --d-route-casing: #000000;
+  --d-route-done: #3a3a3a;
+  --d-grid: #1b1b1b;
+  --d-warn-bg: #2a1e05;
+  --d-warn: #f5a524;
+  --d-danger: #ff6369;
+  --d-ok: #06c167;
+  background: var(--d-bg);
+  color: var(--d-text);
+  /* Brightness/theme changes are gradual, never a sudden flash (PRD §7). */
+  transition:
+    background-color 1.5s ease,
+    color 1.5s ease;
+}
+.display-root[data-theme='DAY'] {
+  --d-bg: #ffffff;
+  --d-surface: #f2f2f2;
+  --d-raised: #e9e9e9;
+  --d-text: #0a0a0a;
+  --d-muted: #4b5563;
+  --d-line: #d4d4d4;
+  --d-route: #111111;
+  --d-route-casing: #ffffff;
+  --d-route-done: #c4c4c4;
+  --d-grid: #ececec;
+  --d-warn-bg: #fff4dc;
+  --d-warn: #8a5300;
+  --d-danger: #b4232a;
+  --d-ok: #047f45;
+}
+.display-root * {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 1.5s;
+  transition-timing-function: ease;
+}
+.display-root .no-theme-transition,
+.display-root .no-theme-transition * {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .display-root,
+  .display-root * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_note": "Public landmarks in Chennai used as demo pickup/drop-off points. Coordinates are approximate and for simulation only.",
+  "places": [
+    { "id": "prd-pickup", "label": "Demo pickup (PRD reference)", "lat": 13.0604, "lng": 80.2496 },
+    { "id": "t-nagar", "label": "T. Nagar (PRD reference destination)", "lat": 13.0418, "lng": 80.2341 },
+    { "id": "chennai-central", "label": "Chennai Central station", "lat": 13.0827, "lng": 80.2757 },
+    { "id": "marina-lighthouse", "label": "Marina lighthouse", "lat": 13.0397, "lng": 80.2793 },
+    { "id": "anna-nagar", "label": "Anna Nagar tower park", "lat": 13.0878, "lng": 80.2101 },
+    { "id": "egmore", "label": "Egmore station", "lat": 13.078, "lng": 80.261 },
+    { "id": "guindy", "label": "Guindy", "lat": 13.0067, "lng": 80.2206 },
+    { "id": "airport", "label": "Chennai airport (MAA)", "lat": 12.9941, "lng": 80.1709 },
+    { "id": "mylapore", "label": "Mylapore", "lat": 13.0336, "lng": 80.2697 },
+    { "id": "besant-nagar", "label": "Besant Nagar beach", "lat": 12.9989, "lng": 80.2718 }
+  ],
+  "seededTrips": [
+    { "id": "prd-reference", "label": "PRD reference route", "pickupId": "prd-pickup", "dropoffId": "t-nagar" },
+    { "id": "central-marina", "label": "Central station to Marina", "pickupId": "chennai-central", "dropoffId": "marina-lighthouse" },
+    { "id": "annanagar-egmore", "label": "Anna Nagar to Egmore", "pickupId": "anna-nagar", "dropoffId": "egmore" },
+    { "id": "guindy-airport", "label": "Guindy to airport", "pickupId": "guindy", "dropoffId": "airport" },
+    { "id": "mylapore-besant", "label": "Mylapore to Besant Nagar", "pickupId": "mylapore", "dropoffId": "besant-nagar" }
+  ]
+}
